@@ -7,7 +7,7 @@ A gamified cycling performance tracker — real-world rides earn XP for a virtua
 | Layer    | Technology                              |
 |----------|-----------------------------------------|
 | API      | Fastify 5 + TypeScript + Prisma (PostgreSQL) |
-| Mobile   | Flutter 3 (iOS, Android, + web/desktop later) |
+| App      | Flutter 3 (web first; iOS + Android later) |
 
 ## Prerequisites
 
@@ -27,12 +27,13 @@ pnpm --filter @cyclelegend/api db:push
 pnpm dev
 ```
 
-### Flutter app
+### Flutter app (web)
 
 ```bash
 cd packages/app
 flutter pub get
-flutter run
+flutter run -d chrome   # web-first
+# flutter run            # pick device (iOS/Android later)
 ```
 
 ## Structure
@@ -41,7 +42,7 @@ flutter run
 cyclelegend/
 ├── packages/
 │   ├── api/   # Fastify + TypeScript + Prisma (port 3000)
-│   └── app/   # Flutter mobile app (iOS + Android)
+│   └── app/   # Flutter app (web first; iOS + Android later)
 ```
 
 ## Scripts (API / Node)
