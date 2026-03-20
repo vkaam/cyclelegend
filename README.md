@@ -1,28 +1,38 @@
 # CycleLegend
 
-A cycling performance tracking app.
+A gamified cycling performance tracker — real-world rides earn XP for a virtual cycling team.
+
+## Stack
+
+| Layer    | Technology                              |
+|----------|-----------------------------------------|
+| API      | Fastify 5 + TypeScript + Prisma (PostgreSQL) |
+| Mobile   | Flutter 3 (iOS, Android, + web/desktop later) |
 
 ## Prerequisites
 
-- Node.js >= 20
-- pnpm >= 10
+- Node.js >= 20 + pnpm >= 10
+- Flutter SDK >= 3.3
 - PostgreSQL
 
 ## Setup
 
+### API
+
 ```bash
-# Install dependencies
 pnpm install
-
-# Configure environment
 cp packages/api/.env.example packages/api/.env
-# Edit packages/api/.env and set DATABASE_URL
-
-# Push database schema
-cd packages/api && pnpm db:push
-
-# Start development servers
+# Edit DATABASE_URL in packages/api/.env
+pnpm --filter @cyclelegend/api db:push
 pnpm dev
+```
+
+### Flutter app
+
+```bash
+cd packages/app
+flutter pub get
+flutter run
 ```
 
 ## Structure
@@ -31,15 +41,14 @@ pnpm dev
 cyclelegend/
 ├── packages/
 │   ├── api/   # Fastify + TypeScript + Prisma (port 3000)
-│   └── web/   # React + Vite + TypeScript + Tailwind (port 5173)
+│   └── app/   # Flutter mobile app (iOS + Android)
 ```
 
-## Scripts
+## Scripts (API / Node)
 
-| Command       | Description                          |
-|---------------|--------------------------------------|
-| `pnpm dev`    | Start both API and web in watch mode |
-| `pnpm build`  | Build all packages                   |
-| `pnpm lint`   | Lint all packages                    |
-| `pnpm test`   | Run all tests                        |
-| `pnpm format` | Format all files with Prettier       |
+| Command       | Description                    |
+|---------------|--------------------------------|
+| `pnpm dev`    | Start API in watch mode        |
+| `pnpm build`  | Build API                      |
+| `pnpm lint`   | Lint TypeScript                |
+| `pnpm test`   | Run API tests                  |

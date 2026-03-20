@@ -1,8 +1,7 @@
 packages:
-  - "packages/*"
+  - "packages/api"
 
 onlyBuiltDependencies:
   - "@prisma/client"
   - "@prisma/engines"
-  - esbuild
   - prisma
