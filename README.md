@@ -9,6 +9,30 @@ A gamified cycling performance tracker — real-world rides earn XP for a virtua
 | API      | Fastify 5 + TypeScript + Prisma (PostgreSQL) |
 | App      | Flutter 3 (web first; iOS + Android later) |
 
+## GitHub Codespaces
+
+The repo ships a `.devcontainer` that provisions everything automatically:
+
+1. Click **Code → Codespaces → Create codespace on main** (or your branch).
+2. Wait for the container to build and `setup.sh` to finish (~3–5 min on first boot).
+3. Everything is ready — no manual steps required.
+
+**Run the API:**
+```bash
+pnpm dev          # starts Fastify on port 3000 (auto-forwarded)
+```
+
+**Run the Flutter web app:**
+```bash
+cd packages/app
+flutter run -d web-server --web-port 8080
+```
+Then open the forwarded port 8080 in the Codespaces browser tab.
+
+> The devcontainer installs Node 22, Flutter 3, PostgreSQL 16, pnpm, and VS Code extensions (Dart, Flutter, ESLint, Prettier, Prisma). The `DATABASE_URL` in `packages/api/.env` is pre-configured to point at the local Postgres instance.
+
+---
+
 ## Prerequisites
 
 - Node.js >= 20 + pnpm >= 10
